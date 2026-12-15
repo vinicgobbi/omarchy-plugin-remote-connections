@@ -114,6 +114,31 @@ After installing or **updating** the plugin, run `omarchy restart shell`:
 the shell's automatic reload keeps running the previous version of the code
 until it restarts.
 
+## Update
+
+```bash
+omarchy plugin update vinicgobbi.remote-connections
+omarchy restart shell
+```
+
+## Uninstall
+
+```bash
+omarchy plugin remove vinicgobbi.remote-connections
+```
+
+Removing the plugin leaves your saved connections and passwords in place
+(see [Where things are stored](#where-things-are-stored)), so reinstalling
+brings them back. To delete them too:
+
+```bash
+rm -rf ~/.config/omarchy/remote-connections ~/.local/state/omarchy-remote-connections
+secret-tool clear service omarchy-remote-connections   # every saved RDP/VNC password
+```
+
+If you added the keyboard shortcut to `~/.config/hypr/bindings.lua`, remove
+that line as well.
+
 ### Used an earlier version's *This machine* tab?
 
 Earlier versions could also let other computers reach this one (SSH server,
