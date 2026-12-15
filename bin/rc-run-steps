@@ -24,7 +24,9 @@ result_file="$run_dir/run-$token.result"
 mkdir -p "$run_dir"
 echo $$ >"$run_dir/run-$token.pid"
 
-# Match the current Omarchy theme's gum colors.
+# Match the current Omarchy theme's gum colors. Newer Omarchy styles gum
+# with the terminal's ANSI palette and no longer ships this helper, which is
+# why a missing one is fine.
 # shellcheck disable=SC1091
 source omarchy-restart-gum 2>/dev/null || true
 
