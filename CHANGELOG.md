@@ -1,3 +1,10 @@
+## v0.2.2 (2026-12-15)
+
+### Fix
+
+- **connect**: detecta o prompt do cliente sem corrida de pipe
+- **sessions**: foca a janela da sessão pelo dispatcher Lua do Hyprland
+
 ## v0.2.1 (2026-11-03)
 
 ### Fix
