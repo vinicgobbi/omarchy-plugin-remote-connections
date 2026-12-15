@@ -59,7 +59,10 @@ case "${1:-list}" in
     id=${2:-}
     valid_id "$id" || { echo "invalid session id" >&2; exit 2; }
     pid=$(live_pid "$id") || exit 1
-    hyprctl dispatch focuswindow "pid:$pid" >/dev/null
+    # Hyprland's Lua config (Omarchy 4.5+) takes hl.dsp.* dispatchers; the
+    # old dispatcher name stays as the fallback for older setups.
+    hyprctl dispatch "hl.dsp.focus({ window = \"pid:$pid\" })" >/dev/null 2>&1 ||
+      hyprctl dispatch focuswindow "pid:$pid" >/dev/null
     ;;
 
   *)
