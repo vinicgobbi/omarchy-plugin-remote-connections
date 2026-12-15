@@ -4,6 +4,13 @@ An [Omarchy](https://omarchy.org/) bar widget that keeps your **SSH**, **RDP**
 and **VNC** connections in one place and opens any of them with one click.
 Passwords live in the GNOME keyring, never in a plain file.
 
+> [!WARNING]
+> **Not tested on a real Omarchy install.** This plugin was updated for the
+> changes in Omarchy 4.5 and 4.6 (up to 4.6.1) by checking it against
+> Omarchy's source code, but it hasn't been run on an actual Omarchy
+> machine yet. If something doesn't work, please
+> [open an issue](https://github.com/vinicgobbi/omarchy-plugin-remote-connections/issues).
+
 ## What it does
 
 - **One place for every connection, in folders.** The bar icon's popup works
