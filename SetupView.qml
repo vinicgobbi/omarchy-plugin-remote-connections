@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // Setup (the gear in the popup's header): the clients the plugin uses, what
@@ -130,7 +131,7 @@ Column {
                   anchors.centerIn: parent
                   visible: item.isSelected
                   text: "✓"
-                  color: Color.background
+                  color: Commons.Color.background
                   font.pixelSize: Style.font.caption
                   font.bold: true
                 }

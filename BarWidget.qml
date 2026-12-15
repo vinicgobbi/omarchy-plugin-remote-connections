@@ -3,6 +3,7 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // The bar icon and its popup: your remote connections (ConnectTab.qml).
@@ -14,11 +15,11 @@ Panel {
   moduleName: "vinicgobbi.remote-connections"
   ipcTarget: "vinicgobbi.remote-connections"
 
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
-  readonly property color barForeground: bar ? bar.barForeground : Color.foreground
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
+  readonly property color barForeground: bar ? bar.barForeground : Commons.Color.foreground
   readonly property color dim: Qt.darker(foreground, 1.55)
-  readonly property color accent: Color.accent
-  readonly property color urgent: bar ? bar.urgent : Color.urgent
+  readonly property color accent: Commons.Color.accent
+  readonly property color urgent: bar ? bar.urgent : Commons.Color.urgent
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
 
   // Status colors from the current Omarchy theme's colors.toml (the shell's
@@ -278,7 +279,7 @@ Panel {
                 id: badgeText
                 anchors.centerIn: parent
                 text: store.neededMissing.length
-                color: Color.background
+                color: Commons.Color.background
                 font.family: root.fontFamily
                 font.pixelSize: Style.font.caption
                 font.bold: true

@@ -4,6 +4,7 @@ import Quickshell.Wayland
 import QtQuick
 import QtQuick.Controls
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // The review sheet for every change that needs administrator rights (and
@@ -24,8 +25,8 @@ import qs.Ui
 Item {
   id: sheet
 
-  property color okColor: Color.accent
-  property color warnColor: Color.urgent
+  property color okColor: Commons.Color.accent
+  property color warnColor: Commons.Color.urgent
   property string fontFamily: Style.font.family
 
   property string stage: ""            // "" | loading | review | auth | running | done | failed
@@ -45,10 +46,10 @@ Item {
   readonly property bool busy: stage === "auth" || stage === "running" || stage === "loading"
   readonly property var included: steps.filter(function(s) { return s.included })
   readonly property bool needsAdmin: included.some(function(s) { return s.mode === "root" })
-  readonly property color fg: Color.popups.text
+  readonly property color fg: Commons.Color.popups.text
   readonly property color dim: Qt.darker(fg, 1.55)
-  readonly property color accent: Color.accent
-  readonly property color urgent: Color.urgent
+  readonly property color accent: Commons.Color.accent
+  readonly property color urgent: Commons.Color.urgent
 
   function bundledPath(name) {
     return decodeURIComponent(String(Qt.resolvedUrl(name)).replace(/^file:\/\//, ""))
@@ -282,7 +283,7 @@ Item {
 
     Rectangle {
       anchors.fill: parent
-      color: Color.menu.scrim
+      color: Commons.Color.menu.scrim
     }
 
     MouseArea {
@@ -296,7 +297,7 @@ Item {
       height: Math.min(body.implicitHeight + card.contentTopInset + card.contentBottomInset, win.height - Style.gapsOut * 2)
       anchors.centerIn: parent
       radius: Style.cornerRadius
-      color: Color.popups.background
+      color: Commons.Color.popups.background
       borderSpec: Border.surfaceSpec("popups", "border",
         sheet.stage === "failed" ? sheet.urgent : (sheet.stage === "done" ? sheet.okColor : sheet.accent),
         Math.max(1, Style.space(2)))
@@ -483,7 +484,7 @@ Item {
                       anchors.centerIn: parent
                       visible: stepBox.s.included
                       text: "✓"
-                      color: Color.popups.background
+                      color: Commons.Color.popups.background
                       font.pixelSize: Style.font.caption
                       font.bold: true
                     }
