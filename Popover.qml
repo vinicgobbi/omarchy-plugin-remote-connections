@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // A card floating under its row, over the rows below it: it takes no room in
@@ -45,7 +46,7 @@ Item {
     width: Math.min(parent.width, pop.cardWidth)
     height: body.implicitHeight + pop.padding * 2
     radius: Style.cornerRadius
-    color: Qt.tint(Color.background, Util.alpha(pop.panel.foreground, 0.05))
+    color: Qt.tint(Commons.Color.background, Util.alpha(pop.panel.foreground, 0.05))
     border.width: Style.normalBorderWidth
     border.color: Util.alpha(pop.panel.foreground, 0.14)
 

@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // Small text button used across the popup: outlined by default, `filled`
@@ -10,7 +11,7 @@ Rectangle {
   property string text: ""
   property string iconText: ""
   property string tooltip: ""
-  property color tint: Color.accent
+  property color tint: Commons.Color.accent
   property string fontFamily: Style.font.family
   property bool filled: false
   property bool bold: filled
@@ -36,7 +37,7 @@ Rectangle {
       visible: pill.iconText !== ""
       anchors.verticalCenter: parent.verticalCenter
       text: pill.iconText
-      color: pill.filled ? Color.background : pill.tint
+      color: pill.filled ? Commons.Color.background : pill.tint
       font.family: pill.fontFamily
       font.pixelSize: Style.font.body
     }
@@ -46,7 +47,7 @@ Rectangle {
       anchors.verticalCenter: parent.verticalCenter
       text: pill.text
       textFormat: Text.PlainText
-      color: pill.filled ? Color.background : pill.tint
+      color: pill.filled ? Commons.Color.background : pill.tint
       font.family: pill.fontFamily
       font.pixelSize: Style.font.caption
       font.bold: pill.bold

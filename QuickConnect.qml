@@ -2,6 +2,7 @@ import Quickshell
 import Quickshell.Wayland
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -28,15 +29,15 @@ Item {
 
   // Same [menu] surface tokens as the emoji picker/Omarchy menu, so themes
   // that style those style this too.
-  property color background: Color.menu.background
-  property color foreground: Color.menu.text
-  property color border: Color.menu.border
+  property color background: Commons.Color.menu.background
+  property color foreground: Commons.Color.menu.text
+  property color border: Commons.Color.menu.border
   property var borderSpec: Border.surfaceSpec("menu", "border", border, Math.max(1, Style.space(2)))
-  property color scrim: Color.menu.scrim
-  property color selectedBackground: Color.menu.selectedBackground
-  property color selectedText: Color.menu.selectedText
+  property color scrim: Commons.Color.menu.scrim
+  property color selectedBackground: Commons.Color.menu.selectedBackground
+  property color selectedText: Commons.Color.menu.selectedText
   readonly property color dim: Qt.darker(foreground, 1.55)
-  readonly property color urgent: Color.urgent
+  readonly property color urgent: Commons.Color.urgent
   readonly property int cornerRadius: Style.cornerRadius
   property string fontFamily: Style.font.menuFamily
   property int contentMargin: Style.spacing.panelPadding
@@ -249,7 +250,7 @@ Item {
             password: true
             placeholderText: "Password"
             foreground: root.foreground
-            accent: Color.accent
+            accent: Commons.Color.accent
             onAccepted: root.submitPassword()
             Keys.onEscapePressed: root.cancelPassword()
           }
@@ -259,7 +260,7 @@ Item {
             description: root.rememberPassword ? "Next time it connects without asking." : "Used once, then deleted."
             checked: root.rememberPassword
             foreground: root.foreground
-            accent: Color.accent
+            accent: Commons.Color.accent
             fontFamily: root.fontFamily
             onClicked: root.rememberPassword = !root.rememberPassword
           }
